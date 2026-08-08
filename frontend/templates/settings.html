@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — InsightIQ</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    {% include "_sidebar.html" %}
+
+    <div class="main">
+      <div class="main-header">
+        <h1>Settings</h1>
+      </div>
+
+      <div class="panel settings-section">
+        <h3>API key</h3>
+        <p class="section-desc">Used by your backend/SDK to send events to InsightIQ.</p>
+        <div class="api-key-box mono" id="api-key-box">—</div>
+        <button class="btn-outline" style="margin-top: 12px;" onclick="regenerateKey()" id="regen-btn">Regenerate key</button>
+        <div class="warning-box">Regenerating immediately invalidates the old key. Any integration still using it will start failing right away.</div>
+        <div class="form-error" id="regen-error"></div>
+      </div>
+
+      <div class="panel settings-section">
+        <h3>Quickstart</h3>
+        <p class="section-desc">Send your first event from your own backend.</p>
+
+        <div class="tab-row" style="max-width: 320px; margin-bottom: 14px;">
+          <button class="tab-btn active" id="qs-tab-curl" onclick="showQuickstartTab('curl')">curl</button>
+          <button class="tab-btn" id="qs-tab-js" onclick="showQuickstartTab('js')">JavaScript</button>
+          <button class="tab-btn" id="qs-tab-py" onclick="showQuickstartTab('py')">Python</button>
+        </div>
+
+        <div style="position: relative;">
+          <pre id="quickstart-code" class="mono" style="background: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-size: 12.5px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; margin: 0;"></pre>
+          <button class="btn-outline" style="position: absolute; top: 10px; right: 10px; padding: 5px 10px; font-size: 11px;" onclick="copyQuickstart()">Copy</button>
+        </div>
+        <div class="empty-state" id="copy-confirm" style="padding: 8px 0 0; text-align: left; min-height: 16px;"></div>
+      </div>
+
+      <div class="panel settings-section">
+        <div class="funnel-card-header" style="margin-bottom: 4px;">
+          <h3 style="font-size: 15px; text-transform: none; color: var(--text-muted); letter-spacing: normal;">Team</h3>
+          <button class="btn-outline" onclick="toggleAddMemberForm()" id="add-member-btn">+ Add member</button>
+        </div>
+
+        <div id="add-member-form" style="display: none; margin: 16px 0;">
+          <div class="field">
+            <label for="member-email">Work email</label>
+            <input type="email" id="member-email" class="input-inline" style="width: 100%;" />
+          </div>
+          <div class="field">
+            <label for="member-password">Temporary password</label>
+            <input type="password" id="member-password" class="input-inline" style="width: 100%;" placeholder="At least 8 characters" />
+          </div>
+          <div class="field">
+            <label for="member-role">Role</label>
+            <select id="member-role" class="input-inline" style="width: 100%;">
+              <option value="analyst">Analyst</option>
+              <option value="viewer">Viewer</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <button class="btn-primary" style="width: auto; padding: 10px 20px;" onclick="submitAddMember()">Add to team</button>
+          <div class="form-error" id="add-member-error"></div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Joined</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="team-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel settings-section" id="audit-log-panel" style="display: none;">
+        <h3 style="font-size: 15px; text-transform: none; color: var(--text-muted); letter-spacing: normal;">Audit log</h3>
+        <p class="section-desc">Who changed what — API key rotations, team changes, funnel create/delete.</p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Who</th>
+              <th>Action</th>
+              <th>Target</th>
+            </tr>
+          </thead>
+          <tbody id="audit-log-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel settings-section">
+        <h3>Workspace</h3>
+        <p class="section-desc" id="workspace-name">—</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/settings.js"></script>
+</body>
+</html>

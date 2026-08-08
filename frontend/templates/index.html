@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InsightIQ — Product analytics for enterprise teams</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-brand">
+      <div class="wordmark">InsightIQ</div>
+      <h1>See where your users<br/>drop off, in real time.</h1>
+      <p>
+        InsightIQ turns raw product events into funnels, retention curves,
+        and trend lines your team can actually act on — without stitching
+        together three different BI tools.
+      </p>
+      <div class="pulse-row">
+        <div class="pulse-dot"></div>
+        <span>Built for teams shipping fast, on a schedule enterprises can trust.</span>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="tab-row">
+        <button class="tab-btn active" id="tab-login" onclick="showTab('login')">Log in</button>
+        <button class="tab-btn" id="tab-signup" onclick="showTab('signup')">Create account</button>
+      </div>
+
+      <div class="form-panel active" id="panel-login">
+        <div class="field">
+          <label for="login-email">Work email</label>
+          <input type="email" id="login-email" placeholder="you@company.com" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" />
+        </div>
+        <button class="btn-primary" onclick="doLogin()">Log in</button>
+        <div class="form-error" id="login-error"></div>
+        <div style="text-align: right; margin-top: 10px;">
+          <a style="font-size: 13px; cursor: pointer;" onclick="toggleForgotForm()">Forgot password?</a>
+        </div>
+
+        <div id="forgot-form" style="display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <div class="field">
+            <label for="forgot-email">Enter your email and we'll generate a reset link</label>
+            <input type="email" id="forgot-email" placeholder="you@company.com" />
+          </div>
+          <button class="btn-outline" style="width: 100%;" onclick="doForgotPassword()">Send reset link</button>
+          <div class="form-error" id="forgot-message" style="color: var(--accent);"></div>
+        </div>
+      </div>
+
+      <div class="form-panel" id="panel-signup">
+        <div class="field">
+          <label for="signup-company">Company name</label>
+          <input type="text" id="signup-company" placeholder="Acme Inc." />
+        </div>
+        <div class="field">
+          <label for="signup-email">Work email</label>
+          <input type="email" id="signup-email" placeholder="you@company.com" />
+        </div>
+        <div class="field">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="At least 8 characters" />
+        </div>
+        <button class="btn-primary" onclick="doSignup()">Create account</button>
+        <div class="form-error" id="signup-error"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showTab(which) {
+      document.getElementById('tab-login').classList.toggle('active', which === 'login');
+      document.getElementById('tab-signup').classList.toggle('active', which === 'signup');
+      document.getElementById('panel-login').classList.toggle('active', which === 'login');
+      document.getElementById('panel-signup').classList.toggle('active', which === 'signup');
+    }
+
+    function toggleForgotForm() {
+      const form = document.getElementById('forgot-form');
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function doForgotPassword() {
+      const email = document.getElementById('forgot-email').value;
+      const msgEl = document.getElementById('forgot-message');
+      msgEl.style.color = 'var(--accent)';
+      msgEl.textContent = 'Sending…';
+      try {
+        const res = await fetch('/auth/forgot-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        if (!res.ok) {
+          msgEl.style.color = 'var(--danger)';
+          msgEl.textContent = 'Please enter a valid email address.';
+          return;
+        }
+        msgEl.textContent = "If that email has an account, a reset link was generated. (This MVP has no email provider connected yet — check the server console/terminal for the link.)";
+      } catch (e) {
+        msgEl.style.color = 'var(--danger)';
+        msgEl.textContent = 'Something went wrong. Try again.';
+      }
+    }
+
+    async function doLogin() {
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+      errEl.textContent = '';
+      try {
+        const res = await fetch('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        if (!res.ok) {
+          const data = await res.json();
+          errEl.textContent = data.detail || 'Login failed';
+          return;
+        }
+        window.location.href = '/dashboard';
+      } catch (e) {
+        errEl.textContent = 'Something went wrong. Try again.';
+      }
+    }
+
+    async function doSignup() {
+      const company_name = document.getElementById('signup-company').value;
+      const email = document.getElementById('signup-email').value;
+      const password = document.getElementById('signup-password').value;
+      const errEl = document.getElementById('signup-error');
+      errEl.textContent = '';
+      try {
+        const res = await fetch('/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ company_name, email, password })
+        });
+        if (!res.ok) {
+          const data = await res.json();
+          errEl.textContent = data.detail || 'Could not create account';
+          return;
+        }
+        window.location.href = '/dashboard';
+      } catch (e) {
+        errEl.textContent = 'Something went wrong. Try again.';
+      }
+    }
+  </script>
+</body>
+</html>

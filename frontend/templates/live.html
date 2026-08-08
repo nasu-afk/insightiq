@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live — InsightIQ</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    {% include "_sidebar.html" %}
+
+    <div class="main">
+      <div class="main-header">
+        <h1>Live</h1>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="live-indicator" class="empty-state" style="padding: 0; font-size: 12px;">
+            <span class="pulse-dot" style="display: inline-block; width: 7px; height: 7px; margin-right: 6px; vertical-align: middle;"></span>
+            Refreshing every 5s
+          </span>
+          <button class="btn-outline" id="pause-btn" onclick="togglePause()">Pause</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="section-desc" style="margin-top: -6px;">
+          Events as InsightIQ receives them, most recent first. Useful for confirming a new
+          integration is actually sending data.
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>End user</th>
+              <th>Properties</th>
+              <th>Received</th>
+            </tr>
+          </thead>
+          <tbody id="live-tbody"></tbody>
+        </table>
+        <div id="live-empty"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/live.js"></script>
+</body>
+</html>

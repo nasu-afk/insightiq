@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users — InsightIQ</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    {% include "_sidebar.html" %}
+
+    <div class="main">
+      <div class="main-header">
+        <h1>Users</h1>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="search-input" class="input-inline" style="width: 320px;" placeholder="Search by user ID…" oninput="onSearchInput()" />
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span class="empty-state" id="result-count" style="padding: 0;"></span>
+          <button class="btn-outline" onclick="exportCsv()">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>End user ID</th>
+              <th>Events</th>
+              <th>First seen</th>
+              <th>Last seen</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+        <div id="users-empty"></div>
+      </div>
+
+      <div class="toolbar" id="pagination-row" style="justify-content: center; display: none;">
+        <button class="btn-outline" id="prev-btn" onclick="changePage(-1)">Previous</button>
+        <span class="empty-state" id="page-label" style="padding: 0 12px;"></span>
+        <button class="btn-outline" id="next-btn" onclick="changePage(1)">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="timeline-modal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="timeline-user-id" onclick="if (event.target === this) closeTimeline()">
+    <div class="modal-box">
+      <h3 id="timeline-user-id">User</h3>
+      <div id="timeline-body"></div>
+      <div style="margin-top: 16px;">
+        <button class="btn-outline" onclick="closeTimeline()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/users.js"></script>
+</body>
+</html>

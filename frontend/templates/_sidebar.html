@@ -1,0 +1,13 @@
+<div class="sidebar">
+  <div class="wordmark">InsightIQ</div>
+  <div class="tenant-name" id="tenant-name">Loading…</div>
+  <a class="nav-item {{ 'active' if active_page == 'overview' }}" href="/dashboard">Overview</a>
+  <a class="nav-item {{ 'active' if active_page == 'funnels' }}" href="/funnels">Funnels</a>
+  <a class="nav-item {{ 'active' if active_page == 'retention' }}" href="/retention">Retention</a>
+  <a class="nav-item {{ 'active' if active_page == 'users' }}" href="/users">Users</a>
+  <a class="nav-item {{ 'active' if active_page == 'live' }}" href="/live">Live</a>
+  <a class="nav-item {{ 'active' if active_page == 'settings' }}" href="/settings">Settings</a>
+  <div class="sidebar-footer">
+    <a class="logout-link" onclick="doLogout()">Log out</a>
+  </div>
+</div>

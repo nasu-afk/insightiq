@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — InsightIQ</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+  <script>
+    // If the primary CDN was blocked (corporate firewall, ad blocker, etc.),
+    // fall back to a second CDN so the chart still has a chance to load.
+    if (typeof Chart === 'undefined') {
+      document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"><\/script>');
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    {% include "_sidebar.html" %}
+
+    <div class="main">
+      <div class="main-header">
+        <h1>Overview</h1>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <select id="range-select" class="input-inline" onchange="onRangeChange()">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+          <button class="seed-btn" onclick="seedDemoData()" id="seed-btn">Load sample data</button>
+        </div>
+      </div>
+
+      <div class="panel" id="onboarding-panel" style="display: none;">
+        <h3>Getting started</h3>
+        <div id="onboarding-content"></div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpi-events-label">Events (30d)</div>
+          <div class="kpi-value mono" id="kpi-events">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" id="kpi-users-label">Active users (30d)</div>
+          <div class="kpi-value mono" id="kpi-users">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Signup → purchase</div>
+          <div class="kpi-value mono" id="kpi-conversion">—</div>
+        </div>
+      </div>
+
+      <div class="panel" id="insights-panel" style="display: none;">
+        <h3>Insights</h3>
+        <div id="insights-content"></div>
+      </div>
+
+      <div class="panel">
+        <h3 id="volume-title">Event volume, last 30 days</h3>
+        <canvas id="volume-chart" height="70"></canvas>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>Activation funnel</h3>
+          <div id="funnel-container"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Top events</h3>
+          <ul class="top-events-list" id="top-events-list"></ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Send events to this workspace</h3>
+        <p style="color: var(--text-muted); font-size: 13px; margin-top: 0;">
+          Use this key from your backend or SDK to send events via <span class="mono">POST /api/v1/events</span>.
+        </p>
+        <div class="api-key-box mono" id="api-key-box">—</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

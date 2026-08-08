@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retention — InsightIQ</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    {% include "_sidebar.html" %}
+
+    <div class="main">
+      <div class="main-header">
+        <h1>Retention</h1>
+      </div>
+
+      <div class="kpi-row" style="grid-template-columns: 1fr;">
+        <div class="kpi-card">
+          <div class="kpi-label">Cohort size (all users with at least one event)</div>
+          <div class="kpi-value mono" id="cohort-size">—</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Day-N retention</h3>
+        <p class="section-desc" style="margin-top: -10px;">
+          Of users whose first event was at least N days ago, what % came back and did
+          something again on exactly day N?
+        </p>
+        <p class="section-desc" id="lookback-note" style="margin-top: -12px; font-style: italic;"></p>
+        <div id="retention-content"><div class="empty-state">Loading…</div></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/retention.js"></script>
+</body>
+</html>

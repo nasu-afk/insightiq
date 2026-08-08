@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funnels — InsightIQ</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    {% include "_sidebar.html" %}
+
+    <div class="main">
+      <div class="main-header">
+        <h1>Funnels</h1>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <select id="range-select" class="input-inline" onchange="loadFunnels()">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+          <button class="seed-btn" onclick="toggleCreateForm()" id="new-funnel-btn">+ New funnel</button>
+        </div>
+      </div>
+
+      <div class="panel" id="create-form" style="display: none;">
+        <h3>New funnel</h3>
+        <div class="field">
+          <label for="funnel-name">Name</label>
+          <input type="text" id="funnel-name" class="input-inline" style="width: 100%;" placeholder="e.g. Checkout flow" />
+        </div>
+        <div class="field">
+          <label>Steps, in order (use the exact event_name your app sends)</label>
+          <div id="step-inputs"></div>
+          <datalist id="event-names-datalist"></datalist>
+          <button class="btn-outline" onclick="addStepInput()">+ Add step</button>
+        </div>
+        <div class="field">
+          <label>Segment (optional) — only count events matching these properties</label>
+          <div id="filter-inputs"></div>
+          <datalist id="property-keys-datalist"></datalist>
+          <button class="btn-outline" onclick="addFilterInput()">+ Add filter</button>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 16px;">
+          <button class="btn-primary" style="width: auto; padding: 10px 20px;" onclick="submitFunnel()">Create funnel</button>
+          <button class="btn-outline" onclick="toggleCreateForm()">Cancel</button>
+        </div>
+        <div class="form-error" id="create-error"></div>
+      </div>
+
+      <div id="funnels-list"></div>
+    </div>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/funnels.js"></script>
+</body>
+</html>
